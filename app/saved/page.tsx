@@ -61,7 +61,7 @@ export default async function SavedPage() {
               <Item variant="outline" render={<Link href={`/saved/${article.id}`} />}>
                 <ItemContent>
                   <ItemTitle className="line-clamp-2 wrap-anywhere">{article.title}</ItemTitle>
-                  <ItemDescription className="wrap-anywhere">
+                  <ItemDescription className="line-clamp-none wrap-anywhere">
                     {article.author && `${article.author} · `}
                     {new URL(article.url).hostname} · <LocalDate value={article.saved_at} />
                   </ItemDescription>
