@@ -13,6 +13,9 @@ export async function SiteHeader() {
     <div className="mx-auto flex w-full max-w-2xl items-center justify-end gap-1 px-4 pt-2 sm:px-6">
       {isSignedIn ? (
         <>
+          <Link href="/saved" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            저장한 글
+          </Link>
           <Link href="/settings" className={buttonVariants({ variant: "ghost", size: "sm" })}>
             설정
           </Link>
