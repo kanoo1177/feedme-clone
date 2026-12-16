@@ -27,3 +27,9 @@ export async function saveArticle({ url, title, author, markdown }: ArticleToSav
   const updated = await articles.update({ title, author, markdown }).eq("url", url).select("id").single();
   return updated.error ? { status: "failed" } : { status: "updated", id: updated.data.id };
 }
+
+/** 저장한 글을 지운다. 이미 없는 글이면 지운 것으로 본다. */
+export async function deleteArticle(id: string): Promise<boolean> {
+  const { error } = await createClient().from("saved_articles").delete().eq("id", id);
+  return !error;
+}
