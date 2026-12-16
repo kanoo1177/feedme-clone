@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { safeNextPath } from "@/lib/safe-next-path";
 
-const PROTECTED_PREFIXES = ["/settings"];
+const PROTECTED_PREFIXES = ["/settings", "/saved"];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
